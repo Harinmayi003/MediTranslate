@@ -22,14 +22,25 @@ from uuid import uuid4
 from database import SessionLocal
 from models import Report
 from auth import get_current_user
-# Tesseract configuration
-pytesseract.pytesseract.tesseract_cmd = (
-    r"C:\Program Files\Tesseract-OCR\tesseract.exe"
-)
+# Tesseract configuration (Windows + Linux)
+TESSERACT_PATH = os.getenv("TESSERACT_CMD")
+
+if TESSERACT_PATH:
+    pytesseract.pytesseract.tesseract_cmd = TESSERACT_PATH
 
 # Load environment variables
 env_path = Path(__file__).resolve().parent / ".env"
 load_dotenv(dotenv_path=env_path)
+
+# Tesseract configuration (Windows + Linux)
+TESSERACT_PATH = os.getenv(
+    "TESSERACT_CMD",
+    r"C:\Program Files\Tesseract-OCR\tesseract.exe"
+    if os.name == "nt"
+    else "tesseract"
+)
+
+pytesseract.pytesseract.tesseract_cmd = TESSERACT_PATH
 
 # Initialize Gemini
 GEMINI_API_KEY = os.getenv("GEMINI_API_KEY")
@@ -56,7 +67,8 @@ app.add_middleware(
     CORSMiddleware,
     allow_origins=[
         "http://localhost:5173",
-        "http://127.0.0.1:5173"
+        "http://127.0.0.1:5173",
+         "https://medi-translate-one.vercel.app"
     ],
     allow_credentials=True,
     allow_methods=["*"],
