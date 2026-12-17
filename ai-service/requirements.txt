@@ -76,3 +76,4 @@ websockets==17.4
 SQLAlchemy==2.1.10
 psycopg[binary]==3.3.10
 PyJWT==2.15.1
+pwdlib==0.4.2
